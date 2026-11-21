@@ -32,3 +32,7 @@
 
 - name: Disable automatic period substitution
   osx_defaults: domain=NSGlobalDomain key=NSAutomaticPeriodSubstitutionEnabled type=bool value=false
+
+# I dislike when it auto extracts my gzips
+- name: Disable automatic opening of safe downloads in Safari
+  osx_defaults: domain=com.apple.Safari key=AutoOpenSafeDownloads type=bool value=false
