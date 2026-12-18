@@ -13,10 +13,14 @@ if [[ -n "$TMUX" && -z "$ITERM_SHELL_INTEGRATION_INSTALLED" ]]; then
   zstyle ':fzf-tab:*' popup-min-size 50 8
 fi
 
-export FZF_DEFAULT_OPTS="
-  --bind 'ctrl-y:execute(echo -n {} | pbcopy)'
-  --color header:italic --ansi
-  --header 'Press CTRL-Y to copy command into clipboard'"
+export FZF_DEFAULT_OPTS="--color header:italic --ansi"
+if (( $+commands[pbcopy] )); then
+  export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS --bind 'ctrl-y:execute(printf %s {} | pbcopy)' --header 'Press CTRL-Y to copy command into clipboard'"
+elif (( $+commands[wl-copy] )); then
+  export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS --bind 'ctrl-y:execute(printf %s {} | wl-copy)' --header 'Press CTRL-Y to copy command into clipboard'"
+elif (( $+commands[xclip] )); then
+  export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS --bind 'ctrl-y:execute(printf %s {} | xclip -selection clipboard)' --header 'Press CTRL-Y to copy command into clipboard'"
+fi
 
 if (( $+commands[nvim] )); then
   export EDITOR='nvim'
