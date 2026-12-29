@@ -33,6 +33,8 @@ Host seb
   Hostname 128.52.143.106
   User ubuntu
 Host csail slurm seb *.csail.mit.edu !mfa-jump.csail.mit.edu !jump.csail.mit.edu 128.52.* 128.30.* 128.31.*
+  GSSAPIAuthentication yes
+  GSSAPIDelegateCredentials yes
   ProxyJump mfa-jump.csail.mit.edu
   ForwardAgent yes
 
