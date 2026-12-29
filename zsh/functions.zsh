@@ -29,3 +29,26 @@ cd() {
     builtin cd "$@"
   fi
 }
+
+# Create a SOPS-encrypted Kubernetes Secret using the current directory's rules.
+ksecret() {
+  emulate -L zsh
+  setopt pipefail noclobber
+
+  if (( $# == 0 )) || [[ -z "$1" || "$1" == -* || "$1" == */* ]]; then
+    print -u2 'Usage: ksecret <secret-name> [kubectl create secret generic options]'
+    return 2
+  fi
+
+  local secret_name="$1" encrypted
+  local output_file="${secret_name}.sops.yaml"
+  shift
+  if [[ -e "$output_file" || -L "$output_file" ]]; then
+    print -u2 "File already exists: $output_file"
+    return 1
+  fi
+
+  encrypted=$(command kubectl create secret generic "$secret_name" "$@" --dry-run=client -o yaml |
+    command sops --encrypt --input-type yaml --output-type yaml --filename-override "$output_file" /dev/stdin) || return $?
+  print -r -- "$encrypted" > "$output_file"
+}
