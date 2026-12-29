@@ -29,7 +29,10 @@ Host mfa-jump.csail.mit.edu jump.csail.mit.edu
   ControlPath ~/.ssh/cm_socket/%C
 
   VerifyHostKeyDNS yes
-Host csail slurm *.csail.mit.edu !mfa-jump.csail.mit.edu !jump.csail.mit.edu 128.52.* 128.30.* 128.31.*
+Host seb
+  Hostname 128.52.143.106
+  User ubuntu
+Host csail slurm seb *.csail.mit.edu !mfa-jump.csail.mit.edu !jump.csail.mit.edu 128.52.* 128.30.* 128.31.*
   ProxyJump mfa-jump.csail.mit.edu
   ForwardAgent yes
 
@@ -44,9 +47,6 @@ Host cc
   Hostname 128.52.182.213
   User ubuntu
   Port 2222
-Host seb
-  Hostname 128.52.143.106
-  User ubuntu
 Host satori
   Hostname satori-login-002.mit.edu
   user conlanc
